@@ -1,0 +1,144 @@
+{
+  "app": {
+    "name": "SenseOrbit",
+    "tagline": "Draw your farm boundary and get soil, weather & satellite insights — free."
+  },
+  "nav": {
+    "language": "Language",
+    "english": "English",
+    "hindi": "हिंदी"
+  },
+  "map": {
+    "title": "Draw Your Farm Boundary",
+    "subtitle": "Use the polygon tool on the map to outline your field. Tap each corner, then close the shape.",
+    "searchPlaceholder": "Search village or town…",
+    "searchButton": "Search",
+    "useMyLocation": "Use my location",
+    "locationDenied": "Location access denied. You can still search or draw manually.",
+    "locationError": "Could not get your location.",
+    "drawHint": "Tap the polygon tool, then tap corners of your farm on the map.",
+    "confirmBoundary": "Confirm boundary",
+    "clearBoundary": "Clear",
+    "editBoundary": "Edit boundary",
+    "area": "Area",
+    "hectares": "hectares",
+    "acres": "acres",
+    "centroid": "Center point",
+    "invalidPolygon": "Your boundary crosses itself. Please fix it before generating a report.",
+    "noPolygon": "Draw a farm boundary on the map first.",
+    "polygonTooSmall": "The drawn area is too small. Please draw a larger boundary.",
+    "generatingReport": "Generating report…",
+    "basemap": {
+      "street": "Street map",
+      "satellite": "Satellite"
+    }
+  },
+  "report": {
+    "title": "Farm Report",
+    "location": "Location",
+    "generatedAt": "Generated",
+    "tabs": {
+      "soil": "Soil",
+      "weather": "Weather",
+      "satellite": "Satellite"
+    },
+    "loading": "Loading data…",
+    "error": "Could not load report data. Please try again.",
+    "retry": "Retry",
+    "downloadPdf": "Download PDF",
+    "share": "Share link",
+    "shareCopied": "Link copied!",
+    "shareFailed": "Could not copy link.",
+    "backToMap": "Back to map"
+  },
+  "soil": {
+    "title": "Soil Analysis",
+    "source": "Source: ISRIC SoilGrids (250m resolution)",
+    "properties": {
+      "ph": "pH",
+      "organicCarbon": "Organic carbon",
+      "clay": "Clay",
+      "sand": "Sand",
+      "silt": "Silt",
+      "nitrogen": "Nitrogen",
+      "bulkDensity": "Bulk density"
+    },
+    "depth": "Depth",
+    "summary": {
+      "title": "Soil summary",
+      "ph": {
+        "acidic": "Your soil is acidic — consider lime application.",
+        "slightlyAcidic": "Your soil is slightly acidic.",
+        "neutral": "Your soil pH is in the neutral range — good for most crops.",
+        "slightlyAlkaline": "Your soil is slightly alkaline.",
+        "alkaline": "Your soil is alkaline — monitor micronutrient availability."
+      },
+      "texture": {
+        "clay": "Clay-heavy soil — holds water well but may need drainage.",
+        "sandy": "Sandy soil — drains quickly; add organic matter.",
+        "silty": "Silty soil — fertile but can compact when wet.",
+        "clayLoam": "Clay loam — a balanced, productive soil type.",
+        "loamySand": "Loamy sand — easy to work but needs regular irrigation.",
+        "loam": "Loam — an ideal balance of sand, silt, and clay."
+      },
+      "organic": {
+        "low": "Organic matter is low — consider compost or green manure.",
+        "moderate": "Organic matter is moderate.",
+        "high": "Organic matter is good — supports soil health."
+      }
+    }
+  },
+  "weather": {
+    "title": "Weather",
+    "source": "Source: Open-Meteo",
+    "current": "Current conditions",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "precipitation": "Precipitation",
+    "windSpeed": "Wind speed",
+    "forecast": "16-day forecast",
+    "historical": "Rainfall (last 6 months)",
+    "date": "Date",
+    "tempMax": "Max",
+    "tempMin": "Min",
+    "rainfall": "Rainfall",
+    "month": "Month",
+    "units": {
+      "celsius": "°C",
+      "percent": "%",
+      "mm": "mm",
+      "kmh": "km/h"
+    },
+    "summary": {
+      "clear": "Clear skies at your farm location.",
+      "mainlyClear": "Mostly clear conditions.",
+      "partlyCloudy": "Partly cloudy.",
+      "overcast": "Overcast skies.",
+      "foggy": "Foggy conditions.",
+      "drizzle": "Light drizzle expected.",
+      "rain": "Rain expected.",
+      "heavyRain": "Heavy rain expected.",
+      "showers": "Rain showers possible.",
+      "thunderstorm": "Thunderstorms possible."
+    }
+  },
+  "satellite": {
+    "title": "Satellite Imagery",
+    "source": "Source: NASA GIBS / Esri",
+    "captureDate": "Image date",
+    "selectLayer": "Select layer",
+    "layers": {
+      "modisTrueColor": "MODIS True Color (NASA)",
+      "modisNdvi": "MODIS NDVI — vegetation index",
+      "esriImagery": "Esri World Imagery"
+    },
+    "ndviHint": "Greener areas indicate healthier vegetation.",
+    "enhancedNote": "Higher-resolution Sentinel imagery can be added later with free Copernicus registration."
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "error": "Something went wrong"
+  }
+}
