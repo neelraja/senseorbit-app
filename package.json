@@ -10,7 +10,7 @@
     "dev:full": "vercel dev"
   },
   "dependencies": {
-    "@geoman-io/leaflet-geoman-free": "2.17.1",
+    "@geoman-io/leaflet-geoman-free": "^2.17.0",
     "@turf/turf": "7.2.0",
     "html2canvas": "1.4.1",
     "i18next": "24.2.2",
