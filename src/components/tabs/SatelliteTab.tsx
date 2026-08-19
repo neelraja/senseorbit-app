@@ -55,7 +55,7 @@ export function SatelliteTab({ data, error }: SatelliteTabProps) {
       map.remove();
       leafletMapRef.current = null;
     };
-  }, [activeLayer, boundary, data.centroid]);
+  }, [activeLayer, boundary, data?.centroid]);
 
   if (error || !data || !activeLayer) {
     return (
