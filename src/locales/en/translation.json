@@ -54,6 +54,8 @@
   "soil": {
     "title": "Soil Analysis",
     "source": "Source: ISRIC SoilGrids (250m resolution)",
+    "errorTitle": "Soil Data Unavailable",
+    "errorMessage": "The soil information service (ISRIC SoilGrids) is currently slow, down, or timed out. Please try again later.",
     "properties": {
       "ph": "pH",
       "organicCarbon": "Organic carbon",
@@ -91,6 +93,8 @@
   "weather": {
     "title": "Weather",
     "source": "Source: Open-Meteo",
+    "errorTitle": "Weather Data Unavailable",
+    "errorMessage": "The weather information service (Open-Meteo) is currently down or timed out. Please try again later.",
     "current": "Current conditions",
     "temperature": "Temperature",
     "humidity": "Humidity",
@@ -125,6 +129,8 @@
   "satellite": {
     "title": "Satellite Imagery",
     "source": "Source: NASA GIBS / Esri",
+    "errorTitle": "Satellite Imagery Unavailable",
+    "errorMessage": "The satellite configuration service is currently down or timed out. Please try again later.",
     "captureDate": "Image date",
     "selectLayer": "Select layer",
     "layers": {

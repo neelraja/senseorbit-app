@@ -43,12 +43,39 @@ export function fetchLocationName(lat: number, lon: number): Promise<string> {
 }
 
 export async function fetchFullReport(lat: number, lon: number) {
-  const [weather, soil, satellite, locationName] = await Promise.all([
-    fetchWeatherData(lat, lon),
-    fetchSoilData(lat, lon),
-    fetchSatelliteData(lat, lon),
+  const [weatherResult, soilResult, satelliteResult, locationName] = await Promise.all([
+    fetchWeatherData(lat, lon)
+      .then((data) => ({ data, error: null }))
+      .catch((err) => ({
+        data: null,
+        error: err instanceof Error ? err.message : 'Failed to load weather data',
+      })),
+    fetchSoilData(lat, lon)
+      .then((data) => ({ data, error: null }))
+      .catch((err) => ({
+        data: null,
+        error: err instanceof Error ? err.message : 'Failed to load soil data',
+      })),
+    fetchSatelliteData(lat, lon)
+      .then((data) => ({ data, error: null }))
+      .catch((err) => ({
+        data: null,
+        error: err instanceof Error ? err.message : 'Failed to load satellite data',
+      })),
     fetchLocationName(lat, lon).catch(() => null),
   ]);
 
-  return { weather, soil, satellite, locationName };
+  if (weatherResult.error && soilResult.error && satelliteResult.error) {
+    throw new Error('All report services failed to load.');
+  }
+
+  return {
+    weather: weatherResult.data,
+    weatherError: weatherResult.error,
+    soil: soilResult.data,
+    soilError: soilResult.error,
+    satellite: satelliteResult.data,
+    satelliteError: satelliteResult.error,
+    locationName,
+  };
 }

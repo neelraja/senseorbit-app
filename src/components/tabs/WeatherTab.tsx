@@ -3,12 +3,24 @@ import type { WeatherResponse } from '../../types/report';
 import { formatDate, formatMonth, formatNumber } from '../../utils/geo';
 
 interface WeatherTabProps {
-  data: WeatherResponse;
+  data: WeatherResponse | null;
+  error?: string | null;
 }
 
-export function WeatherTab({ data }: WeatherTabProps) {
+export function WeatherTab({ data, error }: WeatherTabProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith('hi') ? 'hi' : 'en';
+
+  if (error || !data) {
+    return (
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+        <h3 className="font-semibold text-amber-800">{t('weather.errorTitle', 'Weather Data Unavailable')}</h3>
+        <p className="mt-1 text-sm text-amber-700">
+          {t('weather.errorMessage', 'The weather information service is currently down or timed out. Please try again later.')}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

@@ -5,20 +5,24 @@ import type { SatelliteResponse } from '../../types/report';
 import { useFarmStore } from '../../store/farmStore';
 
 interface SatelliteTabProps {
-  data: SatelliteResponse;
+  data: SatelliteResponse | null;
+  error?: string | null;
 }
 
-export function SatelliteTab({ data }: SatelliteTabProps) {
+export function SatelliteTab({ data, error }: SatelliteTabProps) {
   const { t } = useTranslation();
   const mapRef = useRef<HTMLDivElement>(null);
   const leafletMapRef = useRef<L.Map | null>(null);
   const boundary = useFarmStore((s) => s.boundary);
-  const [activeLayerId, setActiveLayerId] = useState(data.defaultLayerId);
 
-  const activeLayer = data.layers.find((l) => l.id === activeLayerId) ?? data.layers[0];
+  const [activeLayerId, setActiveLayerId] = useState(data?.defaultLayerId ?? '');
+
+  const activeLayer = data
+    ? (data.layers.find((l) => l.id === activeLayerId) ?? data.layers[0])
+    : null;
 
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (!mapRef.current || !data || !activeLayer) return;
 
     const { lat, lon } = data.centroid;
     const map = L.map(mapRef.current, {
@@ -52,6 +56,17 @@ export function SatelliteTab({ data }: SatelliteTabProps) {
       leafletMapRef.current = null;
     };
   }, [activeLayer, boundary, data.centroid]);
+
+  if (error || !data || !activeLayer) {
+    return (
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+        <h3 className="font-semibold text-amber-800">{t('satellite.errorTitle', 'Satellite Imagery Unavailable')}</h3>
+        <p className="mt-1 text-sm text-amber-700">
+          {t('satellite.errorMessage', 'The satellite configuration service is currently down. Please try again later.')}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">

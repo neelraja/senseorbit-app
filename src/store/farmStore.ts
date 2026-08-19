@@ -22,15 +22,21 @@ interface FarmState {
   weather: WeatherResponse | null;
   soil: SoilResponse | null;
   satellite: SatelliteResponse | null;
+  weatherError: string | null;
+  soilError: string | null;
+  satelliteError: string | null;
 
   setBoundary: (boundary: FarmBoundary | null) => void;
   setLocationName: (name: string | null) => void;
   setShowReport: (show: boolean) => void;
   setActiveTab: (tab: ReportTab) => void;
   setReportData: (data: {
-    weather: WeatherResponse;
-    soil: SoilResponse;
-    satellite: SatelliteResponse;
+    weather: WeatherResponse | null;
+    soil: SoilResponse | null;
+    satellite: SatelliteResponse | null;
+    weatherError?: string | null;
+    soilError?: string | null;
+    satelliteError?: string | null;
     locationName?: string;
   }) => void;
   setLoadingReport: (loading: boolean) => void;
@@ -48,6 +54,9 @@ export const useFarmStore = create<FarmState>((set) => ({
   weather: null,
   soil: null,
   satellite: null,
+  weatherError: null,
+  soilError: null,
+  satelliteError: null,
 
   setBoundary: (boundary) => set({ boundary }),
   setLocationName: (locationName) => set({ locationName }),
@@ -58,6 +67,9 @@ export const useFarmStore = create<FarmState>((set) => ({
       weather: data.weather,
       soil: data.soil,
       satellite: data.satellite,
+      weatherError: data.weatherError ?? null,
+      soilError: data.soilError ?? null,
+      satelliteError: data.satelliteError ?? null,
       locationName: data.locationName ?? null,
       reportError: null,
     }),
@@ -69,6 +81,9 @@ export const useFarmStore = create<FarmState>((set) => ({
       weather: null,
       soil: null,
       satellite: null,
+      weatherError: null,
+      soilError: null,
+      satelliteError: null,
       reportError: null,
       isLoadingReport: false,
     }),

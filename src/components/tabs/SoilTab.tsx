@@ -3,7 +3,8 @@ import type { SoilResponse } from '../../types/report';
 import { formatNumber } from '../../utils/geo';
 
 interface SoilTabProps {
-  data: SoilResponse;
+  data: SoilResponse | null;
+  error?: string | null;
 }
 
 const PROPERTY_KEYS = [
@@ -16,9 +17,20 @@ const PROPERTY_KEYS = [
   { key: 'bulkDensity' as const, labelKey: 'soil.properties.bulkDensity' },
 ];
 
-export function SoilTab({ data }: SoilTabProps) {
+export function SoilTab({ data, error }: SoilTabProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language.startsWith('hi') ? 'hi' : 'en';
+
+  if (error || !data) {
+    return (
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+        <h3 className="font-semibold text-amber-850 text-amber-800">{t('soil.errorTitle', 'Soil Data Unavailable')}</h3>
+        <p className="mt-1 text-sm text-amber-700">
+          {t('soil.errorMessage', 'The soil information service (ISRIC SoilGrids) is currently slow or down. Please try again later.')}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

@@ -20,6 +20,9 @@ export function FarmReport() {
   const weather = useFarmStore((s) => s.weather);
   const soil = useFarmStore((s) => s.soil);
   const satellite = useFarmStore((s) => s.satellite);
+  const weatherError = useFarmStore((s) => s.weatherError);
+  const soilError = useFarmStore((s) => s.soilError);
+  const satelliteError = useFarmStore((s) => s.satelliteError);
   const resetReport = useFarmStore((s) => s.resetReport);
 
   if (isLoading) {
@@ -45,7 +48,7 @@ export function FarmReport() {
     );
   }
 
-  if (!weather || !soil || !satellite || !boundary) return null;
+  if (!boundary) return null;
 
   return (
     <section id="farm-report-content" className="space-y-6">
@@ -93,24 +96,24 @@ export function FarmReport() {
       </div>
 
       <div className="rounded-xl border border-earth-200 bg-white p-4 sm:p-6">
-        {activeTab === 'soil' && <SoilTab data={soil} />}
-        {activeTab === 'weather' && <WeatherTab data={weather} />}
-        {activeTab === 'satellite' && <SatelliteTab data={satellite} />}
+        {activeTab === 'soil' && <SoilTab data={soil} error={soilError} />}
+        {activeTab === 'weather' && <WeatherTab data={weather} error={weatherError} />}
+        {activeTab === 'satellite' && <SatelliteTab data={satellite} error={satelliteError} />}
       </div>
 
       {/* Print view: show all tabs stacked */}
       <div className="print-only space-y-8">
         <div>
           <h3 className="mb-4 text-lg font-bold">{t('report.tabs.soil')}</h3>
-          <SoilTab data={soil} />
+          <SoilTab data={soil} error={soilError} />
         </div>
         <div>
           <h3 className="mb-4 text-lg font-bold">{t('report.tabs.weather')}</h3>
-          <WeatherTab data={weather} />
+          <WeatherTab data={weather} error={weatherError} />
         </div>
         <div>
           <h3 className="mb-4 text-lg font-bold">{t('report.tabs.satellite')}</h3>
-          <SatelliteTab data={satellite} />
+          <SatelliteTab data={satellite} error={satelliteError} />
         </div>
       </div>
     </section>
