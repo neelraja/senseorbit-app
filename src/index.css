@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import 'leaflet/dist/leaflet.css';
-@import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css';
-
 @layer base {
   html,
   body,

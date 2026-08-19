@@ -88,7 +88,12 @@ export function MapView({ onConfirm }: MapViewProps) {
 
     mapRef.current = map;
 
+    const resizeTimeout = setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+
     return () => {
+      clearTimeout(resizeTimeout);
       map.remove();
       mapRef.current = null;
       geomanInitialized.current = false;
